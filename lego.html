@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brick Loading Card</title>
+    <style>
+        /* Centering the card on the screen */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f9;
+            margin: 0;
+            font-family: sans-serif;
+        }
+
+        /* The Loader Card container */
+        .loading-card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 160px;
+        }
+
+        /* Container for the animated bricks */
+        .brick-container {
+            position: relative;
+            width: 80px;
+            height: 50px;
+            margin-bottom: 15px;
+        }
+
+        /* Base styles for all bricks (No logos, clean studs) */
+        .brick {
+            position: absolute;
+            height: 14px;
+            border-radius: 3px;
+            box-shadow: inset 0 -3px 0 rgba(0,0,0,0.15);
+            animation: stackAnimation 2s infinite ease-in-out;
+        }
+
+        /* Creating the smooth 2x2 brick shape using a simple clip-path or gradient for studs */
+        .brick::before, .brick::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            width: 6px;
+            height: 4px;
+            background: inherit;
+            border-radius: 2px 2px 0 0;
+        }
+        .brick::before { left: 6px; }
+        .brick::after { right: 6px; }
+
+        /* Brick 1: Bottom Red Brick (Static base) */
+        .brick-1 {
+            background-color: #ff4757;
+            width: 40px;
+            bottom: 0;
+            left: 20px;
+            animation: none; /* Stays fixed */
+        }
+
+        /* Brick 2: Middle Blue Brick (Drops first) */
+        .brick-2 {
+            background-color: #1e90ff;
+            width: 40px;
+            bottom: 14px;
+            left: 20px;
+            animation-delay: 0s;
+        }
+
+        /* Brick 3: Top Yellow Brick (Drops second) */
+        .brick-3 {
+            background-color: #ffa502;
+            width: 40px;
+            bottom: 28px;
+            left: 20px;
+            animation-delay: 0.3s;
+        }
+
+        /* The smooth dropping and lifting animation */
+        @keyframes stackAnimation {
+            0%, 100% {
+                transform: translateY(-60px) scaleY(1);
+                opacity: 0;
+            }
+            15% {
+                opacity: 1;
+            }
+            30% {
+                transform: translateY(0) scaleY(1); /* Land */
+            }
+            35% {
+                transform: translateY(0) scaleY(0.85); /* Smooth squash impact */
+            }
+            40% {
+                transform: translateY(0) scaleY(1); /* Recovery */
+            }
+            70% {
+                transform: translateY(0); /* Stay connected */
+                opacity: 1;
+            }
+            85% {
+                transform: translateY(-60px); /* Smooth lift up */
+                opacity: 0;
+            }
+        }
+
+        /* Loading Text */
+        .loading-text {
+            color: #57606f;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="loading-card">
+        <div class="brick-container">
+            <div class="brick brick-1"></div>
+            <div class="brick brick-2"></div>
+            <div class="brick brick-3"></div>
+        </div>
+        <div class="loading-text">Loading...</div>
+    </div>
+
+</body>
+</html>
